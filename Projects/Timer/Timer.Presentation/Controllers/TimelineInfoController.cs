@@ -15,8 +15,6 @@ public class TimelineInfoController
     }
 
     [HttpGet("AddTimerEntry")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> AddTimerEntry()
     {
         try

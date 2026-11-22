@@ -15,8 +15,6 @@ public class VaultController
     }
 
     [HttpGet("GetSecrets")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> AddTimerEntry()
     {
         var secret_1 = _configuration.GetSection(nameof(SecretNames.secret_1)).Value;

@@ -25,10 +25,8 @@ public class FilesController
         _loginService = loginService;
     }
 
-    [HttpGet("GetFileByPath")]
-    [ProducesResponseType(typeof(LoadFileResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IResult> GetFileByPath([FromQuery] string bucketPath, [FromQuery] Guid guid)
+    [HttpGet("GetFileByPath/{bucketPath}/{guid}")]
+    public async Task<IResult> GetFileByPath([FromRoute] string bucketPath, [FromRoute] Guid guid)
     {
         try
         {
@@ -68,8 +66,6 @@ public class FilesController
 
 
     [HttpPost("LoadFileByBytesArray")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> LoadFileByBytesArray([FromBody] LoadFileByBytesRequest model)
     {
         // Здесь можно преобразовать строку в массив байт для тестирования данного запроса,
@@ -109,8 +105,6 @@ public class FilesController
     }
 
     [HttpPost("LoadFileFromFileSystemByPath")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> LoadFileFromFileSystemByPath([FromBody] LoadFileByPathRequest model)
     {
         try
@@ -144,8 +138,6 @@ public class FilesController
     }
 
     [HttpPost("LoadFileFromFileSystemBySelection")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> LoadFileFromFileSystemBySelection([FromQuery] string? bucketPath, [FromQuery] string? deathTime, [FromQuery] int? lifeTimeHours, IFormFile file)
     {
         try
@@ -189,8 +181,6 @@ public class FilesController
 
 
     [HttpDelete("DeleteFile")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IResult> DeleteFile([FromBody] FileStorageRequest model)
     {
         try
