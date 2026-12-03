@@ -282,4 +282,69 @@ public class AsyncAwait
     }
 
     #endregion
+
+    #region ПРИМЕРЫ
+
+        public class Example_1
+        {
+            private static async Task WaitAsync()
+            {
+                Console.WriteLine("W1");
+                Thread.Sleep(1_000);    // Блокирует текущий поток на 1 секунду
+                                        // Никакой асинхронности здесь нет
+
+                Console.WriteLine("W2");
+                Task.Delay(1_000).GetAwaiter().GetResult(); // GetAwaiter().GetResult() синхронно ожидает завершения
+                                                            // Текущий поток снова блокируется на 1 секунду
+
+                Console.WriteLine("W3");
+                await Task.Delay(1_000);    // await обнаруживает, что задача ещё не завершена, и:
+                                            // 1.Регистрирует продолжение метода
+                                            // 2.Приостанавливает выполнение WaitAsync()
+                                            // 3.Возвращает управление вызывающему коду Main()
+
+                Console.WriteLine("W4");
+            }
+
+            static async Task Main_()
+            {
+                Console.WriteLine("R1");
+
+                // WaitAsync() возвращает Task, но мы его не ожидаем через await
+                // Но вызов асинхронного метода не означает, что он сразу выполняется в отдельном потоке
+                await WaitAsync();
+                Console.WriteLine("R2");
+            }
+
+            // WaitAsync():         R1 W1 W2 W3 R2
+
+            // await WaitAsync():   R1 W1 W2 W3 W4 R2
+    }
+
+        public class Example_2
+        {
+            static async Task Main_()
+            {
+                Console.WriteLine($"Main: {Thread.CurrentThread.ManagedThreadId}");
+
+                var result = await Task.Run(() =>
+                {
+                    Task.Delay(1000);
+
+                    Console.WriteLine($"Worker: {Thread.CurrentThread.ManagedThreadId}");
+
+                    // Тяжёлые вычисления
+                    return Calculate();
+                });
+
+                Console.WriteLine($"Result: {result}");
+            }
+
+            static int Calculate()
+            {
+                return 5;
+            }
+        }
+
+    #endregion
 }

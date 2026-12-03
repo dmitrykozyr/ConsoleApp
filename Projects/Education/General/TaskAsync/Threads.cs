@@ -664,4 +664,34 @@ public class Threads
             thread[i].Start();
         }
     }
+
+    #region ПРИМЕРЫ
+
+        public class Example_1
+        {
+            static void Main_()
+            {
+                var thread = new Thread(() =>
+                {
+                    Console.WriteLine($"Worker: {Thread.CurrentThread.ManagedThreadId}");
+
+                    DoWork("Worker");
+                });
+
+                thread.Start();
+
+                DoWork("Main");
+            }
+
+            static void DoWork(string Name)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    Console.WriteLine($"{i} {Name}");
+                    Thread.Sleep(1000);
+                }
+            }
+        }
+
+    #endregion
 }
