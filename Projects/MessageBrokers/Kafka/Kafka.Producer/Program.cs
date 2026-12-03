@@ -12,9 +12,12 @@ builder.Services.AddSingleton(producer);
 
 var app = builder.Build();
 
-app.MapPost("/send", async (string message, [FromServices] IProducer<Null, string> producer) =>
+app.MapPost("/send", async (
+    string message,
+    [FromServices] IProducer<Null, string> producer) =>
 {
-    var kafkaMessage = new Message<Null, string> { Value = message };
+    var kafkaMessage = new Message<Null, string> { Value = message
+    };
 
     var result = await producer.ProduceAsync("test-topic", kafkaMessage);
 

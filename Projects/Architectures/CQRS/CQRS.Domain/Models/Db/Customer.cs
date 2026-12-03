@@ -24,14 +24,12 @@ public class Customer
             throw new ArgumentException("Address cannot be empty", nameof(address));
         }
 
-        var result = new Customer
+        return new Customer
         {
             Id = 0,
             Name = name,
             Address = address
         };
-
-        return result;
     }
 
     public void ChangeAddress(string newAddress)

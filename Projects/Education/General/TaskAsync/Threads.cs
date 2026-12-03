@@ -1,17 +1,89 @@
-﻿namespace Education;
+﻿using System.Collections.Concurrent;
+
+namespace Education;
 
 public class Threads
 {
     #region Конкурентные коллекции
 
-    /*
-        Могут быть безопасно использованы из нескольких потоков одновременно:
+        /*
+            Используют мелкогранулярные блокировки:
+	        - ConcurrentDictionary
+              Разбивает данные на бакеты
+	          Если один поток пишет в ключ A, а другой — в ключ B (из другого бакета) - они не мешают друг другу
+	        - Блокировка в деревьях
+	          У каждого узла есть свой замок
+	          При обходе структуры поток захватывает блокировку следующего узла и отпускает предыдущий
+        */
 
-        - ConcurrentBag<T> - неупорядоченная коллекция
-        - ConcurrentDictionary<TKey, TValue>
-        - ConcurrentQueue<T>
-        - ConcurrentStack<T>
-    */
+        public void ConcurrentDictionary_()
+        {
+            /*
+                Есть две отдельные операции, между которыми другой поток может изменить словарь:
+
+                    if (!dictionary.ContainsKey(1))
+		            {
+			            dictionary.TryAdd(1, "One");
+		            }  
+		
+		        Лучше использовать атомарный метод:
+
+			        dictionary.TryAdd(1, "One");
+            */
+
+            var dictionary = new ConcurrentDictionary<int, string>();
+            dictionary.TryAdd(1, "One");
+            dictionary.TryGetValue(1, out var value);
+            dictionary.TryUpdate(1, "Updated", "One");
+            dictionary.TryRemove(1, out var removed);
+
+            dictionary.AddOrUpdate(
+                key: 1,
+                addValue: "New",
+                updateValueFactory: (_, oldValue) => oldValue + "_Updated");
+        }
+
+        public void ConcurrentQueue_()
+        {
+            /*
+                Наиболее часто используемая конкурентная коллекция для случаев,
+                где задачи должны обрабатываться в порядке поступления (очереди сообщений, буферы обработки данных)
+
+		        Методы:
+                - Enqueue(T item)
+                  Добавление элемента
+                - TryDequeue(out T result)
+                  Попытка извлечения элемента
+                  Атомарная операция - устраняет распространённую ошибку:
+                  если сначала проверить IsEmpty, а затем вызвать Dequeue,
+                  другой поток может опустошить очередь между этими двумя вызовами, что приведёт к исключению
+                  TryDequeue объединяет проверку и извлечение в одну неделимую операцию
+            */
+
+            var queue = new ConcurrentQueue<string>();
+
+            queue.Enqueue("task1");
+
+            if (queue.TryDequeue(out string task))
+            {
+                // обработка
+            }
+        }
+
+        public void ConcurrentStack()
+        {
+            /*
+		        Ключевые методы:
+                - Push(T item) - помещение в стек
+                - TryPop(out T result) - извлечение
+                - TryPeek(out T result) - просмотр верхнего элемента без извлечения
+
+		        Нужен для:
+                - алгоритмы обхода в глубину
+                - кэширование последних данных
+                - обработка с приоритетом последних данных
+            */
+        }
 
     #endregion
 
@@ -66,7 +138,7 @@ public class Threads
     public static void General_()
     {
         /*
-            Каждому потоку выделяется квант времени
+            Каждому потоку выделяется квант времени, планированием занимается ОС
 
             Статусы потока содержатся в перечислении ThreadState:
             - Unstarted         не запущен
@@ -123,8 +195,7 @@ public class Threads
 
         Thread.Sleep(2000);
 
-        thread.Interrupt(); // Через 2 секунды метод прервется
-                            // Abort устарел
+        thread.Interrupt(); // Прерывает поток, когда тот находится в блокирующем состоянии (Sleep, Wait или Join)
 
         Console.WriteLine("End" + Environment.CurrentManagedThreadId);
     }

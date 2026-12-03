@@ -1,73 +1,150 @@
-﻿public class Program
+﻿public class Program_
 {
-    //!
-    /*
-		.NET
-		 - Асинхронность
-		 - Многопоточность
-		 - SOAP
-		 - Apache benchmark для нагрузочного тестирования
-		 - Алерты с ошибками в тг
-		 - Веб-сокеты, SignalR
- 
-		 ЛОГИ
-		 - Elastic log, Kibana
-		 - Serilog logging
- 
-		 ДОКЕР
-		 - Докер-сеть
-		 - Настроить prod-версию Vault
-		 - Portainer
-		 - Harbor - хранилище докер образов
- 
-		 CI/CD
-		 - build, test, test, deploy
-		 - GitLab развернуть у себя на сервере, чтоб никто не увидил код
- 
-		 БД
-		 - Идемпотентность
-		 - SAGA для распределенных транзакций
-		 - MSSQL (UI в DataGrip)
-		 - PostgreSQL(JSONb, blob, EntityFramework)
-		 - Таймауты к внешним сервисам
-		 - Redis (UI в DataGrip)
-		 - S3
-		 - блокировки в БД
-		 - план запроса показывает индексы?
- 
-		 DEVOPS
-		 - Api Gateway
-		 - Grafana
-		 - Prometheus
-		 - Балансировщик нагрузки (YARP, Ocelot, Nginx, Kubernetes)
-		 - Nginx (Nginx Proxy Manager) - скрывает внутренние порты, балансирует нагрузку, аналог api gateway
-		 - k8s/Kubernetes OKD - имеет мастер ноду для оркестрации и воркер ноды, где крутятся сервисы
-		   В мастер ноде есть бд etcd (ключ-значение), шедулер, апи, контроллер - следит, чтобы все было сделано
-		 - minikube dashboard - позволяет работать с k8s через ui
-		 - Оркестратор, библиотека MassTransit
-
-		
-		Есть приложение на .net c#, состоящее из бека, фронтенда и очереди между ними,
-		С фронтенда в очередь кладется сообщение, через некоторое время вычитается беком и через некоторое время придет ответ на фронт
-		как фронт может отследить, что сообщение доставлено в очередь и что с бека пришел ответ. когда с бека придет ответ - он тоже пойдет через очередь?
-
-		Ответ от бэкенда на фронтенд обычно НЕ идет через ту же очередь напрямую,
-		т.к. фронтенд не может быть постоянным подписчиком в очередях сообщений из-за соображений безопасности и сетевых протоколов
-		Для доставки ответа обратно на фронтенд используется промежуточный транспорт (SignalR или WebSockets)
-
-		Виды САГИ для распределенных транзакций
-		- Хореография
-		- Оркестрация
-
-		Виды индексов, как устроен индекс B-Tree
-
-		Что такое двойной коммит в транзакциях
-		Почему можно использовать его вместо САГА
-
-		Архитектура мессенджера
-    */
-
-    static void Main()
+    static void Main_()
     {
+        
     }
 }
+
+//!
+//===========================================================================================================
+
+public class Program_1
+{
+    private static async Task WaitAsync()
+    {
+        Console.WriteLine("W1");
+        Thread.Sleep(1_000);    // Блокирует текущий поток на 1 секунду
+                                // Никакой асинхронности здесь нет
+
+        Console.WriteLine("W2");
+        Task.Delay(1_000).GetAwaiter().GetResult(); // GetAwaiter().GetResult() синхронно ожидает завершения
+                                                    // Текущий поток снова блокируется на 1 секунду
+
+        Console.WriteLine("W3");
+        await Task.Delay(1_000);    // await обнаруживает, что задача ещё не завершена, и:
+                                    // 1.Регистрирует продолжение метода
+                                    // 2.Приостанавливает выполнение WaitAsync()
+                                    // 3.Возвращает управление вызывающему коду Main()
+
+        Console.WriteLine("W4");
+    }
+
+    static async Task Main_1()
+    {
+        Console.WriteLine("R1");
+
+        // WaitAsync() возвращает Task, но мы его не ожидаем через await
+        // Но вызов асинхронного метода не означает, что он сразу выполняется в отдельном потоке
+        await WaitAsync();
+        Console.WriteLine("R2");
+    }
+}
+
+
+// WaitAsync():         R1 W1 W2 W3 R2
+
+// await WaitAsync():   R1 W1 W2 W3 W4 R2
+
+//===========================================================================================================
+
+public class Program_2
+{
+    static void Main_()
+    {
+        var collection = new List<int> { 1, 2, 3 };
+
+        int i = 0;
+
+        var z = collection.Select(_ => i++).Where(x => x > 1);
+
+        Console.WriteLine(i);
+
+        var _ = z.ToList();
+
+        Console.WriteLine(i);
+    }
+}
+
+//===========================================================================================================
+
+public class Program_3
+{
+    static void Main_3()
+    {
+        var thread = new Thread(() =>
+        {
+            Console.WriteLine($"Worker: {Thread.CurrentThread.ManagedThreadId}");
+
+            DoWork("Worker");
+        });
+
+        thread.Start();
+
+        DoWork("Main");
+    }
+
+    static void DoWork(string Name)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Console.WriteLine($"{i} {Name}");
+            Thread.Sleep(1000);
+        }
+    }
+}
+
+//===========================================================================================================
+
+public class Program_4
+{
+    static async Task Main_()
+    {
+        Console.WriteLine($"Main: {Thread.CurrentThread.ManagedThreadId}");
+
+        var result = await Task.Run(() =>
+        {
+            Task.Delay(1000);
+
+            Console.WriteLine($"Worker: {Thread.CurrentThread.ManagedThreadId}");
+
+            // Тяжёлые вычисления
+            return Calculate();
+        });
+
+        Console.WriteLine($"Result: {result}");
+    }
+
+    static int Calculate()
+    {
+        return 5;
+    }
+}
+
+//===========================================================================================================
+
+public class Program_5
+{
+    static void Main_5()
+    {
+        int counter = 0;
+
+        Action<int> increment = (int x) => counter += x;
+
+        increment(2);
+        increment(5);
+
+        Console.WriteLine(counter);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+

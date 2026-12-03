@@ -28,7 +28,7 @@ public class AsyncAwait
             }
         }
 
-        static async void F3(int n, CancellationToken token)
+        static async Task F3(int n, CancellationToken token)
         {
             if (token.IsCancellationRequested)
             {
@@ -147,7 +147,7 @@ public class AsyncAwait
             Console.WriteLine($"Factorial of number {n} equals {result}");
         }
 
-        static async void F6()
+        static async Task F6()
         {
             await Task.Run(() => F5(4));
             await Task.Run(() => F5(3));
@@ -185,7 +185,7 @@ public class AsyncAwait
             Console.WriteLine(result);
         }
 
-        static async void F7()
+        static async Task F7()
         {
             Task t1 = Task.Run(() => F6(4));
             Task t2 = Task.Run(() => F6(3));
