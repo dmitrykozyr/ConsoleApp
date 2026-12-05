@@ -8,7 +8,6 @@ public static class DbContextExtensions
 {
     public static IServiceCollection AddDbExtensions(this IServiceCollection serviceCollection, IConfiguration configuration)
     {
-        //!
         //serviceCollection.AddDbContext<ApplicationDbContext>(options =>
         //    options
         //        .UseNpgsql(configuration.GetConnectionString("Database"))

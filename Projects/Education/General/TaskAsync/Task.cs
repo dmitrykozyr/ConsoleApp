@@ -96,7 +96,44 @@ public class Tasks
 
     #endregion
 
-    static void Main_()
+    #region Task и ValueTask
+
+        public Task<int> GetUserId_1()
+        {
+            return Task.FromResult(123);
+        }
+
+        public static ValueTask<int> GetUserId_2()
+        {
+            return new ValueTask<int>(123);
+        }
+
+        /*
+           Используй ValueTask, если:
+           - метод вызывается очень часто
+           - большая часть вызовов завершается синхронно
+           - измерения показывают, что аллокации Task влияют на производительность
+
+            // Получение данных из кеша
+            public ValueTask<User?> GetUserAsync(int id)
+		    {
+                // Пользователь есть в кеше — возвращаем готовый результат без создания Task
+			    if (_cache.TryGetValue(id, out User? user))
+			    {
+				    return ValueTask.FromResult(user);
+			    }
+
+                // Пользователя нет — возвращаем ValueTask, оборачивающий Task запроса к БД
+			    return new ValueTask<User?>(GetFromDatabaseAsync(id));
+		    }
+
+		    private async Task<User?> GetFromDatabaseAsync(int id) =>
+			    await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
+       */
+   
+    #endregion
+
+    public static void Main_()
     {
         //General_();
         //Task_();
@@ -128,7 +165,7 @@ public class Tasks
         //BreakCycle_();
     }
 
-    static void General_()
+    public static void General_()
     {
         /*
             Task использует пул потоков, но не всегда, иногда может не использовать отдельный поток
@@ -183,7 +220,7 @@ public class Tasks
         task5.Start();
     }
 
-    static void CancellationToken_()
+    public static void CancellationToken_()
     {
         // Для отмены операции нужно:
         // - создать объект CancellationTokenSource
@@ -226,7 +263,7 @@ public class Tasks
         }
     }
 
-    static void ParallelInvoke_()
+    public static void ParallelInvoke_()
     {
         // Класс Parallel берет потоки из пула потоков и управляет конкуренцией
 
@@ -267,8 +304,8 @@ public class Tasks
         Console.WriteLine("Конец");
     }
 
-    static int[] data;
-    static void ParallelFor_()
+    static int[]? data;
+    public static void ParallelFor_()
     {
         static void F1(int i)
         {
@@ -317,7 +354,7 @@ public class Tasks
         Console.WriteLine("Конец");
     }
 
-    static void ForEach_()
+    public static void ForEach_()
     {
         // Итерация по коллекции, реализующей интерфейс IEnumerable
         // Цикл можно остановить, вызвав ParallelLoopState.Break

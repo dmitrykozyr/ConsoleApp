@@ -48,9 +48,9 @@ public class SqlProceduresRepository : ISqlProceduresRepository
                 command.CommandText = storeProcedureName;
                 command.CommandType = CommandType.StoredProcedure;
 
-                using SqlDataReader reader = command.ExecuteReader();
+                using SqlDataReader reader = await command.ExecuteReaderAsync();
 
-                while (reader.Read())
+                while (await reader.ReadAsync())
                 {
                     result.DbData.Add(reader.GetInt64(0), reader.GetString(1));
                 }
@@ -110,9 +110,9 @@ public class SqlProceduresRepository : ISqlProceduresRepository
                 command.CommandText = storeProcedureName;
                 command.CommandType = CommandType.StoredProcedure;
 
-                using SqlDataReader reader = command.ExecuteReader();
+                using SqlDataReader reader = await command.ExecuteReaderAsync();
 
-                while (reader.Read())
+                while (await reader.ReadAsync())
                 {
                     result.Add(reader.GetString(0));
                 }

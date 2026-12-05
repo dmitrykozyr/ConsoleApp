@@ -36,7 +36,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 IServiceCollection serviceCollection = builder.Services;
 
-//! Подключил, установил пакет и настроил в appsettings, а как использовать?
 builder.Host.UseSerilog((context, config) =>
     config.ReadFrom.Configuration(context.Configuration));
 

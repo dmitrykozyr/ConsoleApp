@@ -23,7 +23,7 @@ public static class ServicesExtensions
         serviceCollection.AddScoped<ILoginService, LoginService>();
         serviceCollection.AddScoped<IRedisService, RedisService>();
         serviceCollection.AddScoped<IDbConStrService, DbConStrService>();
-        serviceCollection.AddScoped<IMemoryCacheService, MemoryCacheService>(); //! Протестить
+        serviceCollection.AddScoped<IMemoryCacheService, MemoryCacheService>();
         serviceCollection.AddScoped<IXmlMessageSerializer, XmlMessageSerializer>();
     }
 }

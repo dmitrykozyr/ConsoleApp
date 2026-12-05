@@ -74,29 +74,22 @@ public static class SqlCommands
     {
         Guard.IsNotNull(sqlCommand);
 
-        try
-        {
 #if DEBUG
-            Console.WriteLine(sqlCommand.CommandText);
+        Console.WriteLine(sqlCommand.CommandText);
 
-            foreach (SqlParameter sqlParameter in sqlCommand.Parameters)
-            {
-                Console.Write("{0} = {1}, ",
-                    sqlParameter.ParameterName,
-                    (sqlParameter.Value is not null && sqlParameter.Value.ToString()?.Length > 0)
-                        ? "'" + sqlParameter.Value + "'"
-                        : "NULL");
-            }
-
-            Console.WriteLine();
-            Console.WriteLine();
-#endif
-            sqlCommand.ExecuteNonQuery();
-        }
-        catch
+        foreach (SqlParameter sqlParameter in sqlCommand.Parameters)
         {
-            throw;
+            Console.Write("{0} = {1}, ",
+                sqlParameter.ParameterName,
+                (sqlParameter.Value is not null && sqlParameter.Value.ToString()?.Length > 0)
+                    ? "'" + sqlParameter.Value + "'"
+                    : "NULL");
         }
+
+        Console.WriteLine();
+        Console.WriteLine();
+#endif
+        sqlCommand.ExecuteNonQuery();
     }
 
 

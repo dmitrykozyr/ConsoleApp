@@ -149,4 +149,23 @@ public class Collections_
                 }
             }
     }
+
+    #region ПРИМЕРЫ
+
+    public void F1()
+    {
+        var collection = new List<int> { 1, 2, 3 };
+
+        int i = 0;
+
+        var z = collection.Select(_ => i++).Where(x => x > 1);
+
+        Console.WriteLine(i);
+
+        var _ = z.ToList();
+
+        Console.WriteLine(i); // 0 3
+    }
+
+    #endregion
 }

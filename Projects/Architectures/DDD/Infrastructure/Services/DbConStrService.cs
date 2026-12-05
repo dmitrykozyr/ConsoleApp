@@ -19,7 +19,8 @@ public class DbConStrService : IDbConStrService
 
         DatabaseOptions = databaseOptions.Value;
 
-        //!DB_PASSWORD = _configuration.GetSection(nameof(SecretNames.DbPassword)).Value;
+        //DB_PASSWORD = _configuration.GetSection(nameof(SecretNames.DbPassword)).Value;
+
         DB_PASSWORD = "123"; // Брать пароль из Vault
     }
 

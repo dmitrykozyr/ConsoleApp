@@ -56,7 +56,7 @@ public class FilesService : IFilesService
             // Добавление токена в Headers
             //request.Headers.Add("Authorization", "Bearer " + fileStorageDTO.Token.access_token);
 
-            var response = request.GetResponse();
+            var response = await request.GetResponseAsync();
             var responseStream = response.GetResponseStream();
 
             string fileName = $"{model.Guid}";
@@ -103,7 +103,7 @@ public class FilesService : IFilesService
 
         try
         {
-            using WebResponse? response = request.GetResponse();
+            using WebResponse? response = await request.GetResponseAsync();
 
             if (response is not null)
             {
@@ -120,7 +120,7 @@ public class FilesService : IFilesService
 
                     using var fileStream = new FileStream(fileFullName, FileMode.Create, FileAccess.Write);
 
-                    responseStream.CopyTo(fileStream);
+                    await responseStream.CopyToAsync(fileStream);
 
                     return new LoadFileResponse
                     {
@@ -138,7 +138,7 @@ public class FilesService : IFilesService
             {
                 using var reader = new StreamReader(stream);
 
-                var errorResponse = reader.ReadToEnd();
+                var errorResponse = await reader.ReadToEndAsync();
 
                 result.ErrorMessage = $"Ошибка получения файла, {errorResponse}";
 
@@ -180,14 +180,14 @@ public class FilesService : IFilesService
         // Добавление токена в Headers
         //request.Headers.Add("Authorization", "Bearer " + token.access_token);
 
-        using var stream = request.GetRequestStream();
+        using var stream = await request.GetRequestStreamAsync();
         
         WriteFormData(stream, boundary, "deathTime", model.DeathTime?.ToString() ?? "");
         WriteFormData(stream, boundary, "lifeTimeHours", model.LifeTimeHours.ToString() ?? "");
 
-        stream.Write(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
-        stream.Write(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{model.FileName}\"\r\n"));
-        stream.Write(Encoding.UTF8.GetBytes("Content-Type: application/octet-stream\r\n\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{model.FileName}\"\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes("Content-Type: application/octet-stream\r\n\r\n"));
 
         await stream.WriteAsync(loadFileDTO.File, 0, loadFileDTO.File.Length);
 
@@ -199,7 +199,7 @@ public class FilesService : IFilesService
             using var response = (HttpWebResponse)request.GetResponse();
             using var reader = new StreamReader(response.GetResponseStream());
 
-            string readerResult = reader.ReadToEnd();
+            string readerResult = await reader.ReadToEndAsync();
 
             var result = JsonConvert.DeserializeObject<UploadFileResponse>(readerResult);
 
@@ -210,7 +210,7 @@ public class FilesService : IFilesService
             using var stream2 = webEx.Response.GetResponseStream();
             using var reader = new StreamReader(stream2);
 
-            var errorResponse = reader.ReadToEnd();
+            var errorResponse = reader.ReadToEndAsync();
 
             await _logging.LogToFile(LoggingTypes.Error, $"Ошибка получения файла, {errorResponse}");
         }
@@ -219,7 +219,7 @@ public class FilesService : IFilesService
             await _logging.LogToFile(LoggingTypes.Error, $"Ошибка получения файла, {ex.Message}");
         }
 
-        return default;
+        return Guid.Empty;
     }
 
     public async Task<Guid> LoadFileFromFileSystemByPath(LoadFileByPathRequest model)
@@ -247,7 +247,7 @@ public class FilesService : IFilesService
         //request.Headers.Add("Authorization", "Bearer " + token.access_token);
 
         // Открытие потока для записи данных в запрос
-        using var stream = request.GetRequestStream();
+        using var stream = await request.GetRequestStreamAsync();
 
         var boundary = request.ContentType.Split('=')[1];
 
@@ -274,15 +274,15 @@ public class FilesService : IFilesService
         WriteFormData(stream, boundary, "meta", metaJson);
         WriteFormData(stream, boundary, "acl", aclJson);
 
-        stream.Write(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
 
-        stream.Write(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{Path.GetFileName(model.FilePathInFileSystem)}\"\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{Path.GetFileName(model.FilePathInFileSystem)}\"\r\n"));
 
-        stream.Write(Encoding.UTF8.GetBytes("Content-Type: text/plain\r\n\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes("Content-Type: text/plain\r\n\r\n"));
 
-        stream.Write(File.ReadAllBytes(model.FilePathInFileSystem ?? ""));
+        await stream.WriteAsync(await File.ReadAllBytesAsync(model.FilePathInFileSystem ?? ""));
 
-        stream.Write(Encoding.UTF8.GetBytes($"\r\n--{boundary}--\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"\r\n--{boundary}--\r\n"));
 
         try
         {
@@ -290,7 +290,7 @@ public class FilesService : IFilesService
             using var response = (HttpWebResponse)request.GetResponse();
             using var reader = new StreamReader(response.GetResponseStream());
 
-            string readerResult = reader.ReadToEnd();
+            string readerResult = await reader.ReadToEndAsync();
 
             var result = JsonConvert.DeserializeObject<UploadFileResponse>(readerResult);
 
@@ -302,7 +302,7 @@ public class FilesService : IFilesService
 
             using var reader = new StreamReader(ex.Response.GetResponseStream());
 
-            string errorResponse = reader.ReadToEnd();
+            string errorResponse = await reader.ReadToEndAsync();
 
             await _logging.LogToFile(LoggingTypes.Error, $"Ошибка загрузки файла: {errorResponse}");
         }
@@ -339,14 +339,14 @@ public class FilesService : IFilesService
         // Добавление токена в Headers
         //request.Headers.Add("Authorization", "Bearer " + token.access_token);
 
-        using var stream = request.GetRequestStream();
+        using var stream = await request.GetRequestStreamAsync();
 
         WriteFormData(stream, boundary, "deathTime", model.DeathTime?.ToString() ?? "");
         WriteFormData(stream, boundary, "lifeTimeHours", model.LifeTimeHours.ToString() ?? "");
 
-        stream.Write(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
-        stream.Write(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{Path.GetFileName(file.FileName)}\"\r\n"));
-        stream.Write(Encoding.UTF8.GetBytes("Content-Type: application/octet-stream\r\n\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"\r\n--{boundary}\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes($"Content-Disposition: form-data; name=\"file\"; filename=\"{Path.GetFileName(file.FileName)}\"\r\n"));
+        await stream.WriteAsync(Encoding.UTF8.GetBytes("Content-Type: application/octet-stream\r\n\r\n"));
 
         await file.OpenReadStream().CopyToAsync(stream);
 
@@ -358,7 +358,7 @@ public class FilesService : IFilesService
             using var response = (HttpWebResponse)request.GetResponse();
             using var reader = new StreamReader(response.GetResponseStream());
 
-            string readerResult = reader.ReadToEnd();
+            string readerResult = await reader.ReadToEndAsync();
 
             var result = JsonConvert.DeserializeObject<UploadFileResponse>(readerResult);
 
@@ -370,7 +370,7 @@ public class FilesService : IFilesService
 
             using var reader = new StreamReader(ex.Response.GetResponseStream());
 
-            string errorResponse = reader.ReadToEnd();
+            string errorResponse = await reader.ReadToEndAsync();
 
             await _logging.LogToFile(LoggingTypes.Error, $"Ошибка загрузки файла: {errorResponse}");
         }
@@ -379,7 +379,7 @@ public class FilesService : IFilesService
             await _logging.LogToFile(LoggingTypes.Error, $"Ошибка загрузки файла: {ex.Message}");
         }
 
-        return default;
+        return Guid.Empty;
     }
 
     public async Task<bool> DeleteFile(FileStorageRequest model)
@@ -407,7 +407,7 @@ public class FilesService : IFilesService
 
         try
         {
-            using WebResponse? response = request.GetResponse();
+            using WebResponse? response = await request.GetResponseAsync();
 
             if (response is not null)
             {
@@ -419,7 +419,7 @@ public class FilesService : IFilesService
             using var stream = webEx.Response.GetResponseStream();
             using var reader = new StreamReader(stream);
 
-            var errorResponse = reader.ReadToEnd();
+            var errorResponse = await reader.ReadToEndAsync();
 
             var result = new LoadFileResponse
             {
@@ -437,7 +437,7 @@ public class FilesService : IFilesService
     }
 
 
-    private void WriteFormData(Stream stream, string boundary, string name, string value)
+    private static void WriteFormData(Stream stream, string boundary, string name, string value)
     {
         // Метод записи полей формы в поток запроса с параметрами:
         // - stream   Поток запроса, в который будут записаны данные формы
@@ -450,7 +450,7 @@ public class FilesService : IFilesService
         stream.Write(Encoding.UTF8.GetBytes(value));
     }
 
-    private string GetFileExtension(WebResponse response)
+    private static string GetFileExtension(WebResponse response)
     {
         string fileExtension = ".txt";
 

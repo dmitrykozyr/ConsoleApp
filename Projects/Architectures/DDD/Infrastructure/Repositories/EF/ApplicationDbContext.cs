@@ -6,11 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-//! На видео "Об проекте 2.42, 3.03"
-//! Зарегистрировать
 public class ApplicationDbContext : DbContext, IApplicationDbContext, IUnitOfWork
 {
-    //!
     private readonly IPublisher _publisher;
 
     public ApplicationDbContext(DbContextOptions options, IPublisher publisher)
@@ -26,7 +23,6 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext, IUnitOfWor
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
     {
-        //!
         //var domainEvents = ChangeTracker.Entries<Entity>()
         //    .Select(e => e.Entity)
         //    .Where(e => e.GetDomainEvents().Any())

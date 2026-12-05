@@ -87,6 +87,7 @@ public class Threads
 
     #endregion
 
+    //!
     #region Неизменяемые коллекции
 
     /*

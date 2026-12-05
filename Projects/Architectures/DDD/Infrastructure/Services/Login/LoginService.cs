@@ -89,9 +89,9 @@ public class LoginService : ILoginService
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue("@i_NotesName", notesName);
 
-        using SqlDataReader reader = command.ExecuteReader();
+        using SqlDataReader reader = await command.ExecuteReaderAsync();
 
-        while (reader.Read())
+        while (await reader.ReadAsync())
         {
             logins.Add(reader.GetString(0));
         }
@@ -116,7 +116,7 @@ public class LoginService : ILoginService
 
         using SqlDataReader reader = await command.ExecuteReaderAsync();
 
-        if (reader.Read())
+        if (await reader.ReadAsync())
         {
             var result = new PersonInfo(
                 login: reader["Login"].ToString() ?? "",

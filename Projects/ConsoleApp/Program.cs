@@ -1,6 +1,6 @@
 ﻿public class Program_
 {
-    static void Main_()
+    static void Main()
     {
         
     }

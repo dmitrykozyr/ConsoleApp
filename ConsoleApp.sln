@@ -15,7 +15,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "README", "README", "{D6A9D2
 		README\Docker.cs = README\Docker.cs
 		README\GraphQL тело запросов в Postman.cs = README\GraphQL тело запросов в Postman.cs
 		README\MongoDB.cs = README\MongoDB.cs
-		README\Observability.cs = README\Observability.cs
 		README\RESTClient.http = README\RESTClient.http
 		README\Тестирование.cs = README\Тестирование.cs
 	EndProjectSection
@@ -218,6 +217,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OutboxPattern", "OutboxPatt
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SagaPattern", "SagaPattern", "{08941CA7-A575-4BDD-B5CD-ED87325DA742}"
+	ProjectSection(SolutionItems) = preProject
+		Projects\DB\Transactions\SagaPattern\Program.cs = Projects\DB\Transactions\SagaPattern\Program.cs
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Records", "Records", "{94F6D238-6846-4B42-AC47-AD0C7B1ADCB8}"
 EndProject

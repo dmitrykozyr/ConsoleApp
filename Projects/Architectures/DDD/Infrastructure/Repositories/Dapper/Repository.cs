@@ -32,7 +32,6 @@ public class Repository<TResult> : IRepository<TResult>
         Guard.IsNotNullOrWhiteSpace(DatabaseOptions.ConnStrBuffer);
         Guard.IsNotNullOrWhiteSpace(DatabaseOptions.DbPasswordBuffer);
 
-        //!
         //_connectionStringGeneral = GetConnectionString(
         //     DatabaseOptions.ConnectionString,
         //     DatabaseOptions.DbPassword);
