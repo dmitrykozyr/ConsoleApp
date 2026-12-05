@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using System.Collections.Immutable;
 
 namespace Education;
 
@@ -87,23 +88,46 @@ public class Threads
 
     #endregion
 
-    //!
     #region Неизменяемые коллекции
 
-    /*
-        Используются:
-        - в многопоточных приложениях, где несколько потоков изменяют одну коллекцию одновременно
-        - для сохранения состояния коллекции на определенный момент времени
-        - для реализации отмены операции
-        - для сохранения состояния приложения
+        /*
+            Используются:
+            - в многопоточных приложениях, где несколько потоков изменяют одну коллекцию одновременно
+            - нужны, чтобы гарантировать, что коллекция не изменится после создания
 
-        ImmutableList<T>
-        ImmutableArray<T>
-        ImmutableDictionary<TKey, TValue>
-        ImmutableHashSet<T>
-        ImmutableQueue<T>
-        ImmutableStack<T>
-    */
+            ImmutableList<T>
+            ImmutableArray<T>
+            ImmutableDictionary<TKey, TValue>
+            ImmutableHashSet<T>
+            ImmutableQueue<T>
+            ImmutableStack<T>
+        */
+
+        // Проблема: anotherUsers и users ссылаются на один объект. Изменение через одну ссылку влияет на другую
+        public void Immutable_1()
+        {
+            var users = new List<string>
+            {
+                "Alex",
+                "Bob"
+            };
+
+            var anotherUsers = users;
+            anotherUsers.Add("John");
+            Console.WriteLine(users.Count); // 3
+        }
+
+        // С ImmutableList ситуация другая
+        // Add() не изменяет исходную коллекцию, а возвращает новую версию
+        public void Immutable_2()
+        {
+            var users = ImmutableList.Create("Alex", "Bob");
+
+            var anotherUsers = users.Add("John");
+
+            Console.WriteLine(users.Count);        // 2
+            Console.WriteLine(anotherUsers.Count); // 3
+        }
 
     #endregion
 
