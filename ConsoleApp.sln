@@ -245,6 +245,28 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Events", "Events", "{96178A
 		Projects\DB\Transactions\SagaPattern\Records\Events\PaymentFailed.cs = Projects\DB\Transactions\SagaPattern\Records\Events\PaymentFailed.cs
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "go-web-service", "go-web-service", "{A401B4A5-8EC7-43B2-AC4E-6EEE1F6109F3}"
+	ProjectSection(SolutionItems) = preProject
+		Projects\Kubernetes\go-web-service\.dockerignore = Projects\Kubernetes\go-web-service\.dockerignore
+		Projects\Kubernetes\go-web-service\.gitignore = Projects\Kubernetes\go-web-service\.gitignore
+		Projects\Kubernetes\go-web-service\configmap.yaml = Projects\Kubernetes\go-web-service\configmap.yaml
+		Projects\Kubernetes\go-web-service\deployment.yaml = Projects\Kubernetes\go-web-service\deployment.yaml
+		Projects\Kubernetes\go-web-service\Dockerfile = Projects\Kubernetes\go-web-service\Dockerfile
+		Projects\Kubernetes\go-web-service\go.mod = Projects\Kubernetes\go-web-service\go.mod
+		Projects\Kubernetes\go-web-service\main.go = Projects\Kubernetes\go-web-service\main.go
+		Projects\Kubernetes\go-web-service\pvc.yaml = Projects\Kubernetes\go-web-service\pvc.yaml
+		Projects\Kubernetes\go-web-service\secret.yaml = Projects\Kubernetes\go-web-service\secret.yaml
+		Projects\Kubernetes\go-web-service\service.yaml = Projects\Kubernetes\go-web-service\service.yaml
+		Projects\Kubernetes\go-web-service\storage-pod.yaml = Projects\Kubernetes\go-web-service\storage-pod.yaml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{C3268B14-E82A-40BD-92FE-BB7DD9D81C30}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{015F1B06-88A1-4A77-B964-2F39CD873556}"
+	ProjectSection(SolutionItems) = preProject
+		Projects\Kubernetes\go-web-service\.github\workflows\docker-publish.yml = Projects\Kubernetes\go-web-service\.github\workflows\docker-publish.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -481,6 +503,9 @@ Global
 		{6D643162-A08B-4509-91B9-28203D8738FE} = {08941CA7-A575-4BDD-B5CD-ED87325DA742}
 		{D42AE6CE-3AA2-4352-A8F8-16C322B1E35E} = {94F6D238-6846-4B42-AC47-AD0C7B1ADCB8}
 		{96178A76-75FB-42C3-A83D-AD36A09A4514} = {94F6D238-6846-4B42-AC47-AD0C7B1ADCB8}
+		{A401B4A5-8EC7-43B2-AC4E-6EEE1F6109F3} = {5BA9FFF9-A604-4D31-942F-5E1EFB8E3519}
+		{C3268B14-E82A-40BD-92FE-BB7DD9D81C30} = {A401B4A5-8EC7-43B2-AC4E-6EEE1F6109F3}
+		{015F1B06-88A1-4A77-B964-2F39CD873556} = {C3268B14-E82A-40BD-92FE-BB7DD9D81C30}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5C3FE8DB-917F-412C-81A3-E5F87D993B11}
