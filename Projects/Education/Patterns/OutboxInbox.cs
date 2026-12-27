@@ -1,9 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using static MassTransit.Logging.OperationName;
-
-namespace Education.Patterns;
+﻿namespace Education.Patterns;
 
 // Outbox и Inbox — паттерны надёжной доставки сообщений между сервисами в распределённой архитектуре
 
@@ -37,6 +32,9 @@ public class Outbox
         public DateTime CreatedAt { get; set; }
         public DateTime? ProcessedAt { get; set; }
         public string? Error { get; set; }
+
+        // Кроме ID события, имени очереди в Kafka, куда положим сообщение,
+        // можем передавать данные события в формате JSON, т.к. у разных событий разная структура
     }
 
     // Здесь НЕ отправляем сообщение в Kafka, только сохраняем его в БД

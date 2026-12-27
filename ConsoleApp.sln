@@ -255,6 +255,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BigData", "BigData", "{3EDA
 		Projects\BigData\ETL.cs = Projects\BigData\ETL.cs
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Network", "Network", "{DC0B5E1D-54AF-4363-8064-9F171F5CD772}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SignalR", "SignalR", "{98A67E17-98EC-4DC7-AD2F-9C49669EB0A4}"
+	ProjectSection(SolutionItems) = preProject
+		Projects\Network\SignalR\SIGNALR.txt = Projects\Network\SignalR\SIGNALR.txt
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalR.Client", "Projects\Network\SignalR\SignalR.Client\SignalR.Client.csproj", "{88F2E788-658B-9D35-842D-352E4B6D0835}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalR.Server", "Projects\Network\SignalR\SignalR.Server\SignalR.Server.csproj", "{DB211B42-0CCA-92D0-F8FD-DB38812061C9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -401,6 +412,14 @@ Global
 		{4B0509C6-5F6B-4AD2-8C87-343D7C8B43CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B0509C6-5F6B-4AD2-8C87-343D7C8B43CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B0509C6-5F6B-4AD2-8C87-343D7C8B43CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88F2E788-658B-9D35-842D-352E4B6D0835}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88F2E788-658B-9D35-842D-352E4B6D0835}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88F2E788-658B-9D35-842D-352E4B6D0835}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88F2E788-658B-9D35-842D-352E4B6D0835}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB211B42-0CCA-92D0-F8FD-DB38812061C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB211B42-0CCA-92D0-F8FD-DB38812061C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB211B42-0CCA-92D0-F8FD-DB38812061C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB211B42-0CCA-92D0-F8FD-DB38812061C9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -464,6 +483,9 @@ Global
 		{A401B4A5-8EC7-43B2-AC4E-6EEE1F6109F3} = {5BA9FFF9-A604-4D31-942F-5E1EFB8E3519}
 		{C3268B14-E82A-40BD-92FE-BB7DD9D81C30} = {A401B4A5-8EC7-43B2-AC4E-6EEE1F6109F3}
 		{015F1B06-88A1-4A77-B964-2F39CD873556} = {C3268B14-E82A-40BD-92FE-BB7DD9D81C30}
+		{98A67E17-98EC-4DC7-AD2F-9C49669EB0A4} = {DC0B5E1D-54AF-4363-8064-9F171F5CD772}
+		{88F2E788-658B-9D35-842D-352E4B6D0835} = {98A67E17-98EC-4DC7-AD2F-9C49669EB0A4}
+		{DB211B42-0CCA-92D0-F8FD-DB38812061C9} = {98A67E17-98EC-4DC7-AD2F-9C49669EB0A4}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5C3FE8DB-917F-412C-81A3-E5F87D993B11}
